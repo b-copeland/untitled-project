@@ -150,19 +150,23 @@ def _add(kd_id, entry):
     return None
 
 
+def add_for(kd_id, req):
+    """Add a repeating operation for ``kd_id``. ``(payload, status)`` as the route answers; bots call it too."""
+    entry, message = make_entry(req, kd_id)
+    if entry is None:
+        return {"message": message}, 400
+    message = _target_problem(entry, kd_id) or _add(kd_id, entry)
+    if message:
+        return {"message": message}, 400
+    return {"message": "It will repeat whenever a spy attempt is free", "status": "success"}, 200
+
+
 @bp.route('/api/recurring', methods=['POST'])
 @flask_praetorian.auth_required
 @alive_required
 def add_recurring():
-    kd_id = flask_praetorian.current_user().kd_id
-    req = flask.request.get_json(force=True) or {}
-    entry, message = make_entry(req, kd_id)
-    if entry is None:
-        return flask.jsonify({"message": message}), 400
-    message = _target_problem(entry, kd_id) or _add(kd_id, entry)
-    if message:
-        return flask.jsonify({"message": message}), 400
-    return flask.jsonify({"message": "It will repeat whenever a spy attempt is free", "status": "success"}), 200
+    payload, status = add_for(flask_praetorian.current_user().kd_id, flask.request.get_json(force=True) or {})
+    return flask.jsonify(payload), status
 
 
 # ------------------------------------------------------------------------------- from the Spy page's "Repeat it"
