@@ -91,8 +91,8 @@ frontend (`src/`) gets each data key from its own route and reads game constants
 - A change is done when the definition of done in [docs/testing.md](docs/testing.md#definition-of-done) is met: tests
   added, help page and docs updated, UI checked in a browser (or the pull request says it was not).
 - After merging, check the GitHub Actions run and fix a failed deploy.
-- The function app is published separately from the web app (see [docs/deployment.md](docs/deployment.md)). Say in
-  the pull request when a `funcapp/` change must go out first.
+- Production runs `funcapp/`'s handlers inside the web app (`STORAGE_BACKEND=inprocess`), so a `funcapp/` change
+  deploys with the web app; the function app itself is no longer published (see [docs/deployment.md](docs/deployment.md)).
 - Pull request descriptions say what was tested, what was not, the cost impact (one line), and anything the maintainer
   must do.
 
