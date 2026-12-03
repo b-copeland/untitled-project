@@ -17,4 +17,4 @@
 - [ ] No data about another kingdom is returned without the reveal filter
 - [ ] Help page and docs updated for changed rules or behaviour (`docs/status.md` for anything left unfinished)
 - [ ] Cost impact: <!-- e.g. "no new calls", "adds 1 function call per Attack page load" -->
-- [ ] Maintainer actions needed: <!-- publish funcapp first, run a backfill, set an app setting, or "none" -->
+- [ ] Maintainer actions needed: <!-- run a backfill, set an app setting, or "none" -->

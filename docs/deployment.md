@@ -108,12 +108,14 @@ The `*.azurewebsites.net` address still works. Nothing in the code depends on th
 URLs and builds the notifications socket address from the page's own host.
 
 
-CI publishes `funcapp/` with `Azure/functions-action@v1` (remote build) in the `deploy-funcapp` job, which runs after
-the tests and **before** the web app deploy; if it fails, the web app is not deployed. It needs the GitHub secret
-`AZUREFUNCTIONS_PUBLISHPROFILE`: the function app's publish profile, downloaded with "Get publish profile" in the
-portal (this needs basic authentication for SCM enabled on the function app). To publish by hand instead, use VS Code
-with the Azure Functions extension (the workspace settings already point `azureFunctions.deploySubpath` at `funcapp`
-and enable remote build), or from a terminal:
+Production runs `funcapp/`'s handlers inside the web app (`STORAGE_BACKEND=inprocess`, 2026-12-02), so CI no longer
+publishes the function app: `funcapp/` and its packages go out with the web app, and a `funcapp/` change needs no
+separate step. The `deploy-funcapp` job was removed after its publish started failing with `404` from Kudu once the
+function app was no longer in use; the `AZUREFUNCTIONS_PUBLISHPROFILE` secret is no longer read.
+
+To go back to the function app (`STORAGE_BACKEND=functionapp`), publish it by hand before switching, with VS Code and
+the Azure Functions extension (the workspace settings already point `azureFunctions.deploySubpath` at `funcapp` and
+enable remote build), or from a terminal:
 
 ```powershell
 cd funcapp
